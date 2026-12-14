@@ -1012,7 +1012,7 @@
     // 3. MOTOR DE SONIDO 8-BIT (WEB AUDIO API PURO)
     // =========================================================================
     let sfxEnabled = true;
-    let crtEnabled = true;
+    let crtEnabled = false;
     let audioCtx = null;
 
     function playTone(freq, type = "square", duration = 0.09, delay = 0, vol = 0.06) {
@@ -1146,11 +1146,11 @@
     function setTheme(theme) {
       sfxClick();
       document.body.setAttribute("data-theme", theme);
-      ["Green", "Amber", "Cyan", "HC"].forEach(k => {
+      ["Semantiar", "Dark", "Green", "Amber", "Cyan", "HC"].forEach(k => {
         const el = document.getElementById("btnTheme" + k);
         if (el) el.classList.remove("active");
       });
-      const map = { "green": "btnThemeGreen", "amber": "btnThemeAmber", "cyan": "btnThemeCyan", "high-contrast": "btnThemeHC" };
+      const map = { "semantiar": "btnThemeSemantiar", "dark": "btnThemeDark", "green": "btnThemeGreen", "amber": "btnThemeAmber", "cyan": "btnThemeCyan", "high-contrast": "btnThemeHC" };
       if (map[theme]) document.getElementById(map[theme]).classList.add("active");
     }
 

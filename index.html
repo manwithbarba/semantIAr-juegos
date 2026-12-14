@@ -3,12 +3,15 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <meta name="theme-color" content="#07110b" />
+  <meta name="theme-color" content="#16598a" />
   <title>SEMANTIAR-86 // Consola Retro de Semántica y Revisión Terminológica Clínica</title>
   <meta name="description" content="Edición Consola Retro Arcade de SEMANTIAR Quiz: anotación semántica clínica 6D, Capa Léxica v2 y Revisión Terminológica (Revisión semantiar-terminology-corpus) sobre SNOMED CT Edición Argentina 20260520." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="styles.css">
 </head>
-<body data-theme="green">
+<body data-theme="semantiar">
   <a class="skip-link" href="#viewPlay">Ir a la partida</a>
 <aside id="mobileScore" aria-label="Marcador móvil" hidden></aside>
 <div id="liveStatus" class="sr-only" role="status" aria-live="polite"></div>
@@ -25,11 +28,13 @@
       <details class="hardware-settings" open>
         <summary>⚙️ Pantalla y sonido</summary>
       <div class="hardware-switches">
-        <button class="hw-btn active" id="btnThemeGreen" onclick="setTheme('green')">🟢 P1 Verde</button>
+        <button class="hw-btn active" id="btnThemeSemantiar" onclick="setTheme('semantiar')">☀ SemantIAr Claro</button>
+        <button class="hw-btn" id="btnThemeDark" onclick="setTheme('dark')">☾ SemantIAr Oscuro</button>
+        <button class="hw-btn" id="btnThemeGreen" onclick="setTheme('green')">🟢 P1 Verde</button>
         <button class="hw-btn" id="btnThemeAmber" onclick="setTheme('amber')">🟠 P3 Ámbar</button>
         <button class="hw-btn" id="btnThemeCyan" onclick="setTheme('cyan')">🔵 Vector Cian</button>
         <button class="hw-btn" id="btnThemeHC" onclick="setTheme('high-contrast')">⚪ Alto Contraste</button>
-        <button class="hw-btn active" id="btnCrtToggle" onclick="toggleCRT()">📺 CRT Scanlines: ON</button>
+        <button class="hw-btn" id="btnCrtToggle" onclick="toggleCRT()">📺 CRT Scanlines: OFF</button>
         <button class="hw-btn active" id="btnSfxToggle" onclick="toggleSFX()">🔊 SFX 8-Bit: ON</button>
       </div>
       </details>
@@ -37,7 +42,7 @@
 
     <!-- CRT MONITOR -->
     <div class="crt-bezel">
-      <main class="crt-screen crt-fx" id="crtScreen">
+      <main class="crt-screen" id="crtScreen">
         <!-- TOP HUD -->
         <section class="hud-bar" aria-label="Estado de partida">
           <div class="hud-cell">
